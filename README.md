@@ -124,11 +124,11 @@ The delivered-order dataset includes 96,478 completed orders, 96,478 customers, 
 | Total delivered orders | 96,478 |
 | Total customers | 96,478 |
 | Total sellers | 2,970 |
-| Total product revenue | $13,221,498.11 |
-| Total freight | $2,198,275.64 |
-| Total GMV | $15,419,773.75 |
+| Total product revenue | R$13,221,498.11 |
+| Total freight | R$2,198,275.64 |
+| Total GMV | R$15,419,773.75 |
 | Average items per order | 1.14 |
-| Average order value | $159.83 |
+| Average order value | R$159.83 |
 
 ---
 
@@ -181,11 +181,11 @@ Revenue was concentrated in high-volume categories rather only than high-price c
 
 | Category | Total Orders | Items Sold | Product Revenue | GMV | Avg Item Price |
 |---|---:|---:|---:|---:|---:|
-| health_beauty | 8,647 | 9,465 | $1,233,131.72 | $1,412,089.53 | $130.28 |
-| watches_gifts | 5,495 | 5,859 | $1,166,176.98 | $1,264,333.12 | $199.04 |
-| bed_bath_table | 9,272 | 10,953 | $1,023,434.76 | $1,225,209.26 | $93.44 |
-| sports_leisure | 7,530 | 8,431 | $954,852.55 | $1,118,256.91 | $113.25 |
-| computers_accessories | 6,530 | 7,644 | $888,724.61 | $1,032,723.77 | $116.26 |
+| health_beauty | 8,647 | 9,465 | R$1,233,131.72 | R$1,412,089.53 | R$130.28 |
+| watches_gifts | 5,495 | 5,859 | R$1,166,176.98 | R$1,264,333.12 | R$199.04 |
+| bed_bath_table | 9,272 | 10,953 | R$1,023,434.76 | R$1,225,209.26 | R$93.44 |
+| sports_leisure | 7,530 | 8,431 | R$954,852.55 | R$1,118,256.91 | R$113.25 |
+| computers_accessories | 6,530 | 7,644 | R$888,724.61 | R$1,032,723.77 | R$116.26 |
 ---
 
 ### 4. Delivery Performance and Review Scores
@@ -238,11 +238,11 @@ Seller performance varied by both revenue and order volume. Some sellers generat
 
 | Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
 |---|---|---:|---:|---:|---:|---:|
-| 4869f7a5dfa277a7dca6462dcf3b52b2 | guariba | SP | 1,124 | 1,148 | $226,987.93 | $247,007.06 |
-| 53243585a1d6dc2643021fd1853d8905 | lauro de freitas | BA | 348 | 400 | $217,940.44 | $230,797.02 |
-| 4a3ca9315b744ce9f8e9374361493884 | ibitinga | SP | 1,772 | 1,949 | $196,882.12 | $231,220.43 |
-| fa1c13f2614d7b5c4749cbc52fecda94 | sumare | SP | 578 | 579 | $190,917.14 | $200,833.50 |
-| 7c67e1448b00f6e969d365cea6b010ab | itaquaquecetuba | SP | 973 | 1,355 | $186,570.05 | $237,806.69 |
+| 4869f7a5dfa277a7dca6462dcf3b52b2 | guariba | SP | 1,124 | 1,148 | R$226,987.93 | R$247,007.06 |
+| 53243585a1d6dc2643021fd1853d8905 | lauro de freitas | BA | 348 | 400 | R$217,940.44 | R$230,797.02 |
+| 4a3ca9315b744ce9f8e9374361493884 | ibitinga | SP | 1,772 | 1,949 | R$196,882.12 | R$231,220.43 |
+| fa1c13f2614d7b5c4749cbc52fecda94 | sumare | SP | 578 | 579 | R$190,917.14 | R$200,833.50 |
+| 7c67e1448b00f6e969d365cea6b010ab | itaquaquecetuba | SP | 973 | 1,355 | R$186,570.05 | R$237,806.69 |
 
 ---
 
