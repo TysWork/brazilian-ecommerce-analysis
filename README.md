@@ -133,7 +133,7 @@ What are the overall marketplace KPIs for delivered orders?
 
 **Finding:**
 
-The delivered-order dataset includes 96,478 completed orders, 96,478 customers, and 2970 sellers. Delivered orders generated R$13.22M in product revenue, R$2.20M in freight revenue, and R$15.42M in total GMV. The average order value was R$159.83, with an average of 1.14 items per order.
+The delivered-order dataset includes 96,478 completed orders, 93,358 customers, and 2970 sellers. Delivered orders generated R$13.22M in product revenue, R$2.20M in freight revenue, and R$15.42M in total GMV. The average order value was R$159.83, with an average of 1.14 items per order.
 
 | Metric | Value |
 |---|---:|
@@ -193,7 +193,7 @@ Which product categories generated the most revenue?
 
 The highest revenue categories were `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories`. `health_beauty` led all categories with R$1.23M in product revenue and R$1.41M in GMV across 8,647 total orders.
 
-Revenue was concentrated in high-volume categories rather only than high-price categories. For example, `computers` had the highest average item price of R$1,098.92, but only had 177 delivered orders. In comparison, `health_beauty` had a much lower average item price of R$130.28 but generated more revenue because of its much higher volume.
+Revenue was concentrated in high-volume categories rather than high-price categories alone. For example, `computers` had the highest average item price of R$1,098.92, but only had 177 delivered orders. In comparison, `health_beauty` had a much lower average item price of R$130.28 but generated more revenue because of its much higher volume.
 
 | Category | Total Orders | Items Sold | Product Revenue | GMV | Avg Item Price |
 |---|---:|---:|---:|---:|---:|
@@ -233,7 +233,7 @@ This suggests that late delivery was strongly associated with lower customer rev
 ### 5. Payment Behavior
 
 **Business question:**
-Which payment methods are most common, and how much revenue do they represent?
+Which payment methods are most common, and how much payment value do they represent?
 
 **SQL file:**
 `analysis/05_payment_behavior.sql`
@@ -243,14 +243,15 @@ Which payment methods are most common, and how much revenue do they represent?
 * Payment type
 * Number of payments
 * Total payment value
+* Total orders
 * Average payment value
-* Average installments
+* Number of installments
 
 **Finding:**
 
 Credit cards were the most commonly used payment method, accounting for 74,586 payment records across 74,304 delivered orders. Boleto was the second most common payment method, with 19,191 payment records.
 
-Credit cards generated R$12.10M in total payment value, representing approximately 78.48% of all payment value, followed by Boleto at R$2.77M. Credit cards also had the highest average payment value at R$162.24, while vouchers had the lowest at R$62.45.
+Credit cards generated R$12.10M in total payment value, representing approximately 78.46% of all payment value, followed by Boleto at R$2.77M. Credit cards also had the highest average payment value at R$162.24, while vouchers had the lowest at R$62.45.
 
 These findings highlight the marketplace's reliance on credit cards for both transaction volume and payment value.
 
@@ -345,17 +346,12 @@ Planned visualizations:
 * Monthly GMV and order volume trend
 * Top product categories by revenue
 * Average review score by delivery status
-* Payment type revenue share
+* Average payment value by credit card installment count
+* Payment type share of total payment value
 * Top seller states by revenue
 * Customer orders by state
 
 Visualizations will be created using Tableau after the SQL analysis files are finalized.
-
-## Key Findings
-
-*To be completed after analysis is finalized.*
-
-Planned summary format:
 
 ## Key Findings
 
