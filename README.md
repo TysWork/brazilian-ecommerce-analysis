@@ -117,7 +117,7 @@ What are the overall marketplace KPIs for delivered orders?
 
 **Finding:**
 
-The delivered-order dataset includes 96,478 completed orders, 96,478 customers, and 2970 sellers. Delivered orders generated $13.22M in product revenue, $2.20M in freight revenue, and $15.42M in total GMV. The average order value was $159.83, with an average of 1.14 items per order.
+The delivered-order dataset includes 96,478 completed orders, 96,478 customers, and 2970 sellers. Delivered orders generated R$13.22M in product revenue, R$2.20M in freight revenue, and R$15.42M in total GMV. The average order value was R$159.83, with an average of 1.14 items per order.
 
 | Metric | Value |
 |---|---:|
@@ -175,9 +175,9 @@ Which product categories generated the most revenue?
 
 **Finding:**
 
-The highest revenue categories were `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories`. `health_beauty` led all categories with $1.23M in product revenue and $1.41M in GMV across 8,647 total orders.
+The highest revenue categories were `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories`. `health_beauty` led all categories with R$1.23M in product revenue and R$1.41M in GMV across 8,647 total orders.
 
-Revenue was concentrated in high-volume categories rather only than high-price categories. For example, `computers` had the highest average item price of $1,098.92, but only had 177 delivered orders. In comparison, `health_beauty` had a much lower average item price of $130.28 but generated more revenue because of its much higher volume.
+Revenue was concentrated in high-volume categories rather only than high-price categories. For example, `computers` had the highest average item price of R$1,098.92, but only had 177 delivered orders. In comparison, `health_beauty` had a much lower average item price of R$130.28 but generated more revenue because of its much higher volume.
 
 | Category | Total Orders | Items Sold | Product Revenue | GMV | Avg Item Price |
 |---|---:|---:|---:|---:|---:|
@@ -232,7 +232,7 @@ Which payment methods are most common, and how much revenue do they represent?
 
 **Finding:**
 
-The top revenue-generating sellers were concentrated n Sao Paulo. The highest revenue seller in Guariba, SP, generated $226,987.83 in product revenue and $247,007.06 in GMV across 1,124 delivered orders. 
+The top revenue-generating sellers were concentrated n Sao Paulo. The highest revenue seller in Guariba, SP, generated R$226,987.83 in product revenue and R$247,007.06 in GMV across 1,124 delivered orders. 
 
 Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
 
@@ -266,7 +266,7 @@ Which sellers generated the most revenue and order volume?
 
 **Finding:**
 
-Customer demand is concentrated in a small number of states. Sao Paulo led by a large margin with 40,501 deliveries and $5.77M in GMV, followed by Rio de Janeiro with 12,350 orders and $2.06M in GMV, and Minas Gerais with 11,354 orders and $1.82M in GMV.
+Customer demand is concentrated in a small number of states. Sao Paulo led by a large margin with 40,501 deliveries and R$5.77M in GMV, followed by Rio de Janeiro with 12,350 orders and R$2.06M in GMV, and Minas Gerais with 11,354 orders and R$1.82M in GMV.
 
 Smaller states like PB, AC, and AP had higher average order values, their low volume order meant that they contributed far less total GMV. Overall, geographical revenue was driven more by order volume than by higher average order value. 
 
@@ -332,7 +332,7 @@ Planned summary format:
 ## Key Findings
 
 1. **Revenue growth appeared to be driven more by order volume than by higher average order value.**  
-   Delivered orders generated $15.42M in GMV across 96,478 orders. Monthly GMV increased substantially from 2017 into 2018, while average order value stayed relatively stable for most full months. This suggests growth was driven more by increased order volume than by customers placing much larger orders.
+   Delivered orders generated R$15.42M in GMV across 96,478 orders. Monthly GMV increased substantially from 2017 into 2018, while average order value stayed relatively stable for most full months. This suggests growth was driven more by increased order volume than by customers placing much larger orders.
 
 2. **Top revenue categories were high-volume categories, not necessarily the highest-price categories.**  
    `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories` generated the most product revenue. Although `computers` had a much higher average item price, its lower order volume kept its total revenue below the leading categories.
@@ -341,7 +341,7 @@ Planned summary format:
    Orders delivered on time or early averaged a 4.30 review score, while late orders averaged 2.57. Late deliveries also took much longer on average, suggesting delivery performance was closely tied to customer satisfaction.
 
 4. **Marketplace activity was geographically concentrated.**  
-   São Paulo led all customer states with 40,501 delivered orders and $5.77M in GMV, far ahead of Rio de Janeiro and Minas Gerais. This shows that demand was heavily concentrated in Brazil’s largest customer markets.
+   São Paulo led all customer states with 40,501 delivered orders and R$5.77M in GMV, far ahead of Rio de Janeiro and Minas Gerais. This shows that demand was heavily concentrated in Brazil’s largest customer markets.
 ## Next Steps
 
 Future improvements could include:
