@@ -14,7 +14,7 @@ The analysis focuses on delivered orders to avoid including canceled or unavaila
 
 ```bash
 sudo apt update
-sudo apt install mariadb-server mariadb-client python3-mysqldb
+sudo apt install mariadb-server mariadb-client python3-mysqldb python3-pandas
 ```
 
 2. Start MariaDB:
@@ -38,6 +38,22 @@ mysql -u olist_user -p olist_ecommerce
 ```
 
 Enter the password stored in `DB_CONFIG`.
+
+6. Exit the MariaDB client:
+
+```sql
+EXIT;
+```
+
+7. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract the CSV files into `data/raw/`.
+
+8. From the project root, create the database tables and load the data:
+
+```bash
+python3 scripts/load_data.py
+```
+
+9. Connect to MariaDB and execute the desired SQL files in the `analysis/` directory.
 
 ## Project Goal
 
@@ -122,7 +138,7 @@ The delivered-order dataset includes 96,478 completed orders, 96,478 customers, 
 | Metric | Value |
 |---|---:|
 | Total delivered orders | 96,478 |
-| Total customers | 96,478 |
+| Total customers | 93,358 |
 | Total sellers | 2,970 |
 | Total product revenue | R$13,221,498.11 |
 | Total freight | R$2,198,275.64 |
@@ -210,7 +226,7 @@ Delivery performance showed a clear difference in customer satisfaction. Orders 
 
 Most delivered orders arrived on time or early, with 87,751 on-time/early orders compared with 7,613 late orders. On-time/early deliveries took 10.81 days on average and arrived 13.70 days before the estimated delivery date. Late deliveries took 31.34 days on average and arrived 8.77 days after the estimated delivery date.
 
-This suggests that late delivery was strongly associated with lower customer review scoresi 
+This suggests that late delivery was strongly associated with lower customer review scores
 
 ---
 
@@ -232,18 +248,22 @@ Which payment methods are most common, and how much revenue do they represent?
 
 **Finding:**
 
-The top revenue-generating sellers were concentrated n Sao Paulo. The highest revenue seller in Guariba, SP, generated R$226,987.83 in product revenue and R$247,007.06 in GMV across 1,124 delivered orders. 
+Credit cards were the most commonly used payment method, accounting for 74,586 payment records across 74,304 delivered orders. Boleto was the second most common payment method, with 19,191 payment records.
 
-Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
+Credit cards generated R$12.10M in total payment value, representing approximately 78.48% of all payment value, followed by Boleto at R$2.77M. Credit cards also had the highest average payment value at R$162.24, while vouchers had the lowest at R$62.45.
 
-| Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
-|---|---|---:|---:|---:|---:|---:|
-| 4869f7a5dfa277a7dca6462dcf3b52b2 | guariba | SP | 1,124 | 1,148 | R$226,987.93 | R$247,007.06 |
-| 53243585a1d6dc2643021fd1853d8905 | lauro de freitas | BA | 348 | 400 | R$217,940.44 | R$230,797.02 |
-| 4a3ca9315b744ce9f8e9374361493884 | ibitinga | SP | 1,772 | 1,949 | R$196,882.12 | R$231,220.43 |
-| fa1c13f2614d7b5c4749cbc52fecda94 | sumare | SP | 578 | 579 | R$190,917.14 | R$200,833.50 |
-| 7c67e1448b00f6e969d365cea6b010ab | itaquaquecetuba | SP | 973 | 1,355 | R$186,570.05 | R$237,806.69 |
+These findings highlight the marketplace's reliance on credit cards for both transaction volume and payment value.
 
+Credit card installment behavior revealed that higher payment values were generally associated with a greater number of installments. Single-installment payments were the most common, with 24,759 payment records and an average payment value of R$95.60. Ten-installment payments had an average payment value of R$410.54 and accounted for R$2.11M in total payment value. 
+
+This suggests that customers are more likely to spread higher-value purchases across multiple installments, highlighting the potential significance of flexible payment options in the marketplace.
+
+| Payment Method | Payment Count | Total Orders | Total Payment Value | Average Payment Value |
+|---|---:|---:|---:|---:|
+| Credit Card | 74,586 | 74,304 | R$12,101,094.88 | R$162.24 |
+| Boleto | 19,191 | 19,191 | R$2,769,932.58 | R$144.33 |
+| Voucher | 5,493 | 3,679 | R$343,013.19 | R$62.45 |
+| Debit Card | 1,486 | 1,485 | R$208,421.12 | R$140.26 |
 ---
 
 ### 6. Seller Performance
@@ -268,7 +288,15 @@ Which sellers generated the most revenue and order volume?
 
 Customer demand is concentrated in a small number of states. Sao Paulo led by a large margin with 40,501 deliveries and R$5.77M in GMV, followed by Rio de Janeiro with 12,350 orders and R$2.06M in GMV, and Minas Gerais with 11,354 orders and R$1.82M in GMV.
 
-Smaller states like PB, AC, and AP had higher average order values, their low volume order meant that they contributed far less total GMV. Overall, geographical revenue was driven more by order volume than by higher average order value. 
+Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
+
+| Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
+|---|---|---:|---:|---:|---:|---:|
+| 4869f7a5dfa277a7dca6462dcf3b52b2 | guariba | SP | 1,124 | 1,148 | R$226,987.93 | R$247,007.06 |
+| 53243585a1d6dc2643021fd1853d8905 | lauro de freitas | BA | 348 | 400 | R$217,940.44 | R$230,797.02 |
+| 4a3ca9315b744ce9f8e9374361493884 | ibitinga | SP | 1,772 | 1,949 | R$196,882.12 | R$231,220.43 |
+| fa1c13f2614d7b5c4749cbc52fecda94 | sumare | SP | 578 | 579 | R$190,917.14 | R$200,833.50 |
+| 7c67e1448b00f6e969d365cea6b010ab | itaquaquecetuba | SP | 973 | 1,355 | R$186,570.05 | R$237,806.69 |
 
 ---
 
