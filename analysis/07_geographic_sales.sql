@@ -7,7 +7,17 @@ SELECT
     ROUND(SUM(oi.price + oi.freight_value), 2) AS gmv,
     ROUND(
         SUM(oi.price + oi.freight_value) / COUNT(DISTINCT o.order_id), 2
-        ) AS avg_order_value
+        ) AS avg_order_value,
+    ROUND(
+        SUM(oi.freight_value) / COUNT(DISTINCT o.order_id),2
+        ) AS avg_freight_per_order,
+    ROUND(
+        COUNT(*) * 1.0 / COUNT(DISTINCT o.order_id), 2
+        ) AS avg_items_per_order,
+    ROUND(
+        100.0 * SUM(oi.price) /
+        SUM(SUM(oi.price)) OVER (), 2
+        ) AS revenue_share_pct
 FROM orders o
 JOIN customers c
     ON o.customer_id = c.customer_id

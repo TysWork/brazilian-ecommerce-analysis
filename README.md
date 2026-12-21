@@ -150,6 +150,7 @@ How did revenue, order volume, and average order value change over time?
 * Monthly average order value
 
 **Finding:**
+
 Monthly GMV and order volume increased substantially from early 2017 through 2018, showing marketplace growth over time. Revenue changes were mostly driven by changes in order volume, while average order value stayed within a narrower range and fluctuated month to month. The earliest months appear to contain limited activity, so they should be interpreted cautiously in comparison to later months. 
 
 ---
@@ -173,7 +174,6 @@ Which product categories generated the most revenue?
 * Average item price
 
 **Finding:**
-
 
 The highest revenue categories were `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories`. `health_beauty` led all categories with $1.23M in product revenue and $1.41M in GMV across 8,647 total orders.
 
@@ -205,6 +205,7 @@ Do late deliveries affect customer review scores?
 * Average days early or late
 
 **Finding:**
+
 Delivery performance showed a clear difference in customer satisfaction. Orders delivered on time or early had an average review score of 4.30, while late orders averaged 2.57.
 
 Most delivered orders arrived on time or early, with 87,751 on-time/early orders compared with 7,613 late orders. On-time/early deliveries took 10.81 days on average and arrived 13.70 days before the estimated delivery date. Late deliveries took 31.34 days on average and arrived 8.77 days after the estimated delivery date.
@@ -230,7 +231,18 @@ Which payment methods are most common, and how much revenue do they represent?
 * Average installments
 
 **Finding:**
-*To be added after analysis is finalized.*
+
+The top revenue-generating sellers were concentrated n Sao Paulo. The highest revenue seller in Guariba, SP, generated $226,987.83 in product revenue and $247,007.06 in GMV across 1,124 delivered orders. 
+
+Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
+
+| Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
+|---|---|---:|---:|---:|---:|---:|
+| 4869f7a5dfa277a7dca6462dcf3b52b2 | guariba | SP | 1,124 | 1,148 | $226,987.93 | $247,007.06 |
+| 53243585a1d6dc2643021fd1853d8905 | lauro de freitas | BA | 348 | 400 | $217,940.44 | $230,797.02 |
+| 4a3ca9315b744ce9f8e9374361493884 | ibitinga | SP | 1,772 | 1,949 | $196,882.12 | $231,220.43 |
+| fa1c13f2614d7b5c4749cbc52fecda94 | sumare | SP | 578 | 579 | $190,917.14 | $200,833.50 |
+| 7c67e1448b00f6e969d365cea6b010ab | itaquaquecetuba | SP | 973 | 1,355 | $186,570.05 | $237,806.69 |
 
 ---
 
@@ -253,7 +265,10 @@ Which sellers generated the most revenue and order volume?
 * Average review score
 
 **Finding:**
-*To be added after analysis is finalized.*
+
+Customer demand is concentrated in a small number of states. Sao Paulo led by a large margin with 40,501 deliveries and $5.77M in GMV, followed by Rio de Janeiro with 12,350 orders and $2.06M in GMV, and Minas Gerais with 11,354 orders and $1.82M in GMV.
+
+Smaller states like PB, AC, and AP had higher average order values, their low volume order meant that they contributed far less total GMV. Overall, geographical revenue was driven more by order volume than by higher average order value. 
 
 ---
 
@@ -271,12 +286,29 @@ Which customer states/cities generated the most orders and revenue?
 * Customer city
 * Total orders
 * Total customers
+* Total items sold
 * Product revenue
 * GMV
 * Average order value
+* Average freight per order
+* Average items per order 
+* Product revenue share (%)
 
 **Finding:**
-*To be added after analysis is finalized.*
+
+São Paulo generated the highest product revenue and GMV, followed by Rio de Janeiro and Minas Gerais. These three states accounted for 63.38% of total product revenue, with São Paulo alone contributing 38.33%.
+
+São Paulo's revenue was volume-driven rather than order-value-driven. Despite having the lowest average order value of R$142.46, it generated the most revenue due to its significantly higher order volume. 
+
+Paraíba recorded the highest average order value at R$266.61, driven by higher product revenue spending and an average freight value charge of R$48.84 per order. The average items per order remained consistent across states, generally ranging between 1.10 and 1.20. This suggests that differences in average order value were primarily associated with product prices and freight charges rather than purchase quantities. 
+
+| State | Total Orders | Product Revenue | GMV | Revenue Share|
+|---|---:|---:|---:|---|
+| SP | 40,501 | R$5,067,633.16 | R$5,769,703.15 | 38.33% |
+| RJ | 12,350 | R$1,759,651.13 | R$2,055,401.57 | 13.31% |
+| MG | 11,354 | R$1,552,481.83 | R$1,818,891.67 | 11.74% |
+
+---
 
 ## Visualizations
 
@@ -297,11 +329,19 @@ Visualizations will be created using Tableau after the SQL analysis files are fi
 
 Planned summary format:
 
-* Finding 1
-* Finding 2
-* Finding 3
-* Finding 4
+## Key Findings
 
+1. **Revenue growth appeared to be driven more by order volume than by higher average order value.**  
+   Delivered orders generated $15.42M in GMV across 96,478 orders. Monthly GMV increased substantially from 2017 into 2018, while average order value stayed relatively stable for most full months. This suggests growth was driven more by increased order volume than by customers placing much larger orders.
+
+2. **Top revenue categories were high-volume categories, not necessarily the highest-price categories.**  
+   `health_beauty`, `watches_gifts`, `bed_bath_table`, `sports_leisure`, and `computers_accessories` generated the most product revenue. Although `computers` had a much higher average item price, its lower order volume kept its total revenue below the leading categories.
+
+3. **Late delivery was strongly associated with lower customer review scores.**  
+   Orders delivered on time or early averaged a 4.30 review score, while late orders averaged 2.57. Late deliveries also took much longer on average, suggesting delivery performance was closely tied to customer satisfaction.
+
+4. **Marketplace activity was geographically concentrated.**  
+   São Paulo led all customer states with 40,501 delivered orders and $5.77M in GMV, far ahead of Rio de Janeiro and Minas Gerais. This shows that demand was heavily concentrated in Brazil’s largest customer markets.
 ## Next Steps
 
 Future improvements could include:
