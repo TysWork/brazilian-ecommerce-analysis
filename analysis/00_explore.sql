@@ -72,3 +72,20 @@ GROUP BY order_id
 ORDER BY items_in_order DESC
 LIMIT 20;
 
+-- Checking for multiple review records
+SELECT
+    order_id,
+    COUNT(*) AS review_count
+FROM order_reviews
+GROUP BY order_id
+HAVING COUNT(*) > 1;
+
+--Checking for sellers
+SELECT
+    seller_id,
+    order_id,
+    COUNT(*) AS item_count
+FROM order_items
+GROUP BY seller_id, order_id
+HAVING COUNT(*) > 1;
+

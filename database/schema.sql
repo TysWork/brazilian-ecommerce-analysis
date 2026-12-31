@@ -90,3 +90,5 @@ CREATE TABLE IF NOT EXISTS order_reviews (
     review_answer_timestamp TIMESTAMP
 );
 
+CREATE INDEX idx_reviews_order_id
+ON order_reviews(order_id);

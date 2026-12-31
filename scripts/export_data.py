@@ -49,7 +49,7 @@ conn = MySQLdb.connect(**DB_CONFIG)
 cursor = conn.cursor()
 
 for sql_file, csv_files in EXPORTS.items():
-    sql = Path(ANALYSIS_DIR / sql_file).read_text()
+    sql = (ANALYSIS_DIR / sql_file).read_text()
     
     queries = [
         query.strip()

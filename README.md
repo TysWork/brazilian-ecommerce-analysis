@@ -17,7 +17,7 @@ The analysis focuses on delivered orders to avoid including canceled or unavaila
 
 ## How to Run
 
-1. Install MariaDB and the required Python package:
+1. Install MariaDB and the required Python packages:
 
 ```bash
 sudo apt update
@@ -30,7 +30,7 @@ sudo apt install mariadb-server mariadb-client python3-mysqldb python3-pandas
 sudo service mariadb start
 ```
 
-3. Check that the username and password match in `database/setup_user.sql` and `scripts/load_data.py`.
+3. Check that the username and password match in `database/setup_user.sql`, `scripts/load_data.py`, and `scripts/export_data.py`.
 
 4. Create the database and user:
 
@@ -62,15 +62,11 @@ python3 scripts/load_data.py
 
 9. Connect to MariaDB and execute the desired SQL files in the `analysis/` directory.
 
-10. To export all query data to seperate csv files into `data/processed/`: 
+10. To export all query data into separate CSV files into `data/processed/`: 
 
 ```bash
 python3 scripts/export_data.py
 ```
-
-## Project Goal
-
-Analyze Brazilian e-commerce marketplace data to identify patterns in sales, delivery performance, product categories, customer satisfaction, payments, sellers, and geography.
 
 ## Business Questions
 
@@ -79,9 +75,9 @@ This project is organized around seven business questions:
 1. What are the overall marketplace KPIs for delivered orders?
 2. How did revenue, order volume, and average order value change over time?
 3. Which product categories generated the most revenue?
-4. Do late deliveries affect customer review scores?
+4. How do customer review scores differ between on-time and late deliveries?
 5. Which payment methods are most common, and how much revenue do they represent?
-6. Which sellers generated the most revenue and order volume?
+6. Which sellers generated the most revenue and order volume, and how does seller revenue relate to customer review scores?
 7. Which customer states/cities generated the most orders and revenue?
 
 ## Data Preparation Notes
@@ -124,30 +120,32 @@ Key relationships used in the analysis:
 
 ## Tableau Dashboards
 
-Two interactive dashboards to display the results of SQL analysis and provide insights into marketplace performance, operational efficiency, and customer satisfaction.
+Two interactive dashboards were developed to visualize the results of the SQL analysis and provide insights into marketplace performance, operational efficiency, and customer satisfaction.
 
-[Click here to view the dashboard](https://public.tableau.com/views/ecommerce1_17984507477010/SalesMarketplacePerformance?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link).
+[View the interactive Tableau dashboards](https://public.tableau.com/views/ecommerce1_17984507477010/SalesMarketplacePerformance?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
 ### Sales & Marketplace Performance
 
-This dashboard provides an overview of marketplace performance, including monthly revenue trends such as product revenue, order valume, average order value, product category performance, and geographic revenue distribution.
+This dashboard provides an overview of marketplace performance, including monthly revenue trends such as product revenue, order volume, average order value, product category performance, and geographic revenue distribution.
 
 ![Sales Dashboard](tableau/screenshots/sales_marketplace.png)
 
 ### Operations & Customer Experience
 
-This dashboard provides an overview of operational performance customer satisfaction, highlighting delivery efficiency, differences in review scores between on-time and late deliveries, top-performing sellers by product revenue, and the relationship between seller revenue and their average review scores.
+This dashboard provides an overview of operational performance and customer satisfaction, highlighting delivery efficiency, differences in review scores between on-time and late deliveries, top-performing sellers by product revenue, and the relationship between seller revenue and their average review scores.
 
 ![Operations Dashboard](tableau/screenshots/operations_customer_experience.png)
 
 ### Visualization Methodology 
-* **Logarithmic revenue scale:** Product revenue was displayed on a logarithimic scales because it was highly right-skewed. With a linear scale, low-revenue sellers were tightly clumped together making observations and potential relationships difficult to distinguish. 
+* **Logarithmic revenue scale:** Product revenue was displayed on a logarithmic scale because it was highly right-skewed. With a linear scale, low-revenue sellers were tightly clustered together making observations and potential relationships difficult to distinguish. 
 
-* **Minimum order threshold:** Sellers with fewer than 10 sales were removed from the scatter plot because a small number of reviews may not correctly reflect a seller's overall performance. This allows for more meaningful comparisons between sellers. 
+* **Minimum review threshold:** Sellers with fewer than 10 reviewed orders were removed from the scatter plot because a small number of reviews may not correctly reflect a seller's overall performance. This allows for more meaningful comparisons between sellers. 
 
-* **Reference Lines:** Average revenue and review score were included as reference lines to allow for comparison between sellers.
+* **Reference Lines:** Average product revenue (R$9,717) and average seller review score (4.17) were included as reference lines to allow for comparison between sellers.
 
-* **Review Attribution:** Reviews are associated with orders rather than individual sellers. Orders with multiple products may be attributed with the same review score for each individual seller. 
+* **Review aggregation:** Multiple reviews for the same order were averaged into a single score. Each reviewed order was counted once per seller, preventing orders with multiple items or reviews from disproprotionately influencing seller ratings.
+* **Review Attribution:** Reviews are associated with orders rather than individual sellers. Orders with multiple sellers may therefore contribute the same review score to each seller's average. 
+* **Revenue calculation:** Seller revenue includes all delivered orders, regardless of whether they received a customer review. 
 
 ## Analysis
 
@@ -173,7 +171,7 @@ What are the overall marketplace KPIs for delivered orders?
 
 **Finding:**
 
-The delivered-order dataset includes 96,478 completed orders, 93,358 customers, and 2970 sellers. Delivered orders generated R$13.22M in product revenue, R$2.20M in freight revenue, and R$15.42M in total GMV. The average order value was R$159.83, with an average of 1.14 items per order.
+The delivered-order dataset includes 96,478 completed orders, 93,358 customers, and 2,970 sellers. Delivered orders generated R$13.22M in product revenue, R$2.20M in freight revenue, and R$15.42M in total GMV. The average order value was R$159.83, with an average of 1.14 items per order.
 
 | Metric | Value |
 |---|---:|
@@ -247,7 +245,7 @@ Revenue was concentrated in high-volume categories rather than high-price catego
 ### 4. Delivery Performance and Review Scores
 
 **Business question:**
-Do late deliveries affect customer review scores?
+How do customer review scores differ between on-time and late deliveries?
 
 **SQL file:**
 `analysis/04_delivery_reviews.sql`
@@ -260,13 +258,16 @@ Do late deliveries affect customer review scores?
 * Average delivery days
 * Average days early or late
 
+**Data Preparation** 
+* An index was created on order_reviews.order_id to improve join performance when analyzing customer reviews and seller performance.
+
 **Finding:**
 
 Delivery performance showed a clear difference in customer satisfaction. Orders delivered on time or early had an average review score of 4.30, while late orders averaged 2.57.
 
 Most delivered orders arrived on time or early, with 87,751 on-time/early orders compared with 7,613 late orders. On-time/early deliveries took 10.81 days on average and arrived 13.70 days before the estimated delivery date. Late deliveries took 31.34 days on average and arrived 8.77 days after the estimated delivery date.
 
-This suggests that late delivery was strongly associated with lower customer review scores
+This suggests that late delivery was strongly associated with lower customer review scores. The delivery analysis includes delivered orders with customer reviews and valid and estimated delivery dates. 
 
 ---
 
@@ -310,7 +311,7 @@ This suggests that customers are more likely to spread higher-value purchases ac
 ### 6. Seller Performance
 
 **Business question:**
-Which sellers generated the most revenue and order volume?
+Which sellers generated the most revenue and order volume, and how does seller revenue relate to customer review scores?
 
 **SQL file:**
 `analysis/06_seller_performance.sql`
@@ -324,12 +325,14 @@ Which sellers generated the most revenue and order volume?
 * Product revenue
 * GMV
 * Average review score
+* seller city 
+* Reviewed orders
 
 **Finding:**
 
-Customer demand is concentrated in a small number of states. Sao Paulo led by a large margin with 40,501 deliveries and R$5.77M in GMV, followed by Rio de Janeiro with 12,350 orders and R$2.06M in GMV, and Minas Gerais with 11,354 orders and R$1.82M in GMV.
-
 Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
+
+Among sellers with at least 10 reviewed orders, the average seller review score was 4.17 and average product revenue of R$9,717. These averages were used as benchmarks to compare seller performance across revenue and customer satisfaction.
 
 | Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
 |---|---|---:|---:|---:|---:|---:|
@@ -369,7 +372,7 @@ São Paulo generated the highest product revenue and GMV, followed by Rio de Jan
 
 São Paulo's revenue was volume-driven rather than order-value-driven. Despite having the lowest average order value of R$142.46, it generated the most revenue due to its significantly higher order volume. 
 
-Paraíba recorded the highest average order value at R$266.61, driven by higher product revenue spending and an average freight value charge of R$48.84 per order. The average items per order remained consistent across states, generally ranging between 1.10 and 1.20. This suggests that differences in average order value were primarily associated with product prices and freight charges rather than purchase quantities. 
+Paraíba recorded the highest average order value at R$266.61, driven by higher spending on products and an average freight charge of R$48.84 per order. The average items per order remained consistent across states, generally ranging between 1.10 and 1.20. This suggests that differences in average order value were primarily associated with product prices and freight charges rather than purchase quantities. 
 
 | State | Total Orders | Product Revenue | GMV | Revenue Share|
 |---|---:|---:|---:|---|
@@ -400,6 +403,4 @@ Future improvements could include:
 * Compare freight costs against review scores and order value
 * Identify product categories with high revenue but low customer satisfaction
 * Add month-over-month revenue growth using window functions
-* Create a Tableau dashboard for portfolio presentation
-* Add screenshots of final visuals to the README
 

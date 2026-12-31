@@ -24,17 +24,32 @@ LIMIT 20;
 
 -- Seller Performance Reviews
 
+WITH seller_orders AS (
+    SELECT
+        oi.seller_id,
+        oi.order_id,
+        SUM(oi.price) AS product_revenue
+    FROM order_items oi
+    JOIN orders o
+        ON oi.order_id = o.order_id
+    WHERE o.order_status = 'delivered'
+    GROUP BY oi.seller_id, oi.order_id
+),
+reviews AS (
+    SELECT
+        order_id,
+        AVG(review_score) AS review_score
+    FROM order_reviews
+    GROUP BY order_id
+)
 SELECT
-    s.seller_id,
-    COUNT(DISTINCT oi.order_id) AS total_orders,
-    ROUND(SUM(oi.price), 2) as product_revenue,
-    ROUND(AVG(r.review_score), 2) AS avg_review_score
-FROM order_items oi
-JOIN orders o
-    ON oi.order_id = o.order_id
-JOIN sellers s
-    ON oi.seller_id = s.seller_id
-JOIN order_reviews r
-    ON oi.order_id = r.order_id
-GROUP BY s.seller_id
+    so.seller_id,
+    COUNT(*) AS total_orders,
+    ROUND(SUM(so.product_revenue), 2) AS product_revenue,
+    ROUND(AVG(r.review_score), 2) AS avg_review_score,
+    COUNT(r.review_score) AS reviewed_orders
+FROM seller_orders so
+LEFT JOIN reviews r
+    ON so.order_id = r.order_id
+GROUP BY so.seller_id
 ORDER BY total_orders DESC;
