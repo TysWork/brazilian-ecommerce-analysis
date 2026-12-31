@@ -52,7 +52,7 @@ Enter the password stored in `DB_CONFIG`.
 EXIT;
 ```
 
-7. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract the CSV files into `data/raw/`.
+7. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract the CSV files in `data/raw/`.
 
 8. From the project root, create the database tables and load the data:
 
@@ -137,13 +137,13 @@ This dashboard provides an overview of operational performance and customer sati
 ![Operations Dashboard](tableau/screenshots/operations_customer_experience.png)
 
 ### Visualization Methodology 
-* **Logarithmic revenue scale:** Product revenue was displayed on a logarithmic scale because it was highly right-skewed. With a linear scale, low-revenue sellers were tightly clustered together making observations and potential relationships difficult to distinguish. 
+* **Logarithmic revenue scale:** Product revenue was displayed on a logarithmic scale because it was highly right-skewed. With a linear scale, low-revenue sellers were tightly clustered together, making observations and potential relationships difficult to distinguish. 
 
 * **Minimum review threshold:** Sellers with fewer than 10 reviewed orders were removed from the scatter plot because a small number of reviews may not correctly reflect a seller's overall performance. This allows for more meaningful comparisons between sellers. 
 
 * **Reference Lines:** Average product revenue (R$9,717) and average seller review score (4.17) were included as reference lines to allow for comparison between sellers.
 
-* **Review aggregation:** Multiple reviews for the same order were averaged into a single score. Each reviewed order was counted once per seller, preventing orders with multiple items or reviews from disproprotionately influencing seller ratings.
+* **Review aggregation:** Multiple reviews for the same order were averaged into a single score. Each reviewed order was counted once per seller, preventing orders with multiple items or reviews from disproportionately influencing seller ratings.
 * **Review Attribution:** Reviews are associated with orders rather than individual sellers. Orders with multiple sellers may therefore contribute the same review score to each seller's average. 
 * **Revenue calculation:** Seller revenue includes all delivered orders, regardless of whether they received a customer review. 
 
@@ -267,7 +267,7 @@ Delivery performance showed a clear difference in customer satisfaction. Orders 
 
 Most delivered orders arrived on time or early, with 87,751 on-time/early orders compared with 7,613 late orders. On-time/early deliveries took 10.81 days on average and arrived 13.70 days before the estimated delivery date. Late deliveries took 31.34 days on average and arrived 8.77 days after the estimated delivery date.
 
-This suggests that late delivery was strongly associated with lower customer review scores. The delivery analysis includes delivered orders with customer reviews and valid and estimated delivery dates. 
+This suggests that late delivery was strongly associated with lower customer review scores. The delivery analysis includes delivered orders with customer reviews and valid actual and estimated delivery dates. 
 
 ---
 
@@ -325,14 +325,14 @@ Which sellers generated the most revenue and order volume, and how does seller r
 * Product revenue
 * GMV
 * Average review score
-* seller city 
+* Seller city 
 * Reviewed orders
 
 **Finding:**
 
 Seller performance varied by both revenue and order volume. Some sellers generated high revenue with fewer orders, while others had larger order counts but lower average revenue per order. This suggests that seller performance depends on both sales volume and the value of products sold.
 
-Among sellers with at least 10 reviewed orders, the average seller review score was 4.17 and average product revenue of R$9,717. These averages were used as benchmarks to compare seller performance across revenue and customer satisfaction.
+Among sellers with at least 10 reviewed orders, the average seller review score was 4.17 and average product revenue was R$9,717. These averages were used as benchmarks to compare seller performance across revenue and customer satisfaction.
 
 | Seller ID | City | State | Orders | Items Sold | Product Revenue | GMV |
 |---|---|---:|---:|---:|---:|---:|
