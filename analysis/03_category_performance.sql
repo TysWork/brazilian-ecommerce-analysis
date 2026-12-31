@@ -1,3 +1,4 @@
+-- Category Performance
 SELECT 
     COALESCE(pt.product_category_name_english, p.product_category_name, 'Unknown') AS category,
     COUNT(DISTINCT oi.order_id) AS total_orders,

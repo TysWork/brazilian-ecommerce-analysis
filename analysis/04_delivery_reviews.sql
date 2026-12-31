@@ -1,3 +1,4 @@
+-- Customer delivery reviews and dates
 SELECT 
     CASE
         WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 'Late'

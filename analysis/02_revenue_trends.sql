@@ -1,3 +1,4 @@
+-- Revenue Trends
 SELECT 
     DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS order_month,
     SUM(oi.price) AS product_revenue,

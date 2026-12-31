@@ -1,4 +1,3 @@
--- 06_seller_performance.sql
 -- Top sellers by delivered order revenue and volume
 
 SELECT
@@ -22,3 +21,20 @@ GROUP BY
     s.seller_state
 ORDER BY product_revenue DESC
 LIMIT 20;
+
+-- Seller Performance Reviews
+
+SELECT
+    s.seller_id,
+    COUNT(DISTINCT oi.order_id) AS total_orders,
+    ROUND(SUM(oi.price), 2) as product_revenue,
+    ROUND(AVG(r.review_score), 2) AS avg_review_score
+FROM order_items oi
+JOIN orders o
+    ON oi.order_id = o.order_id
+JOIN sellers s
+    ON oi.seller_id = s.seller_id
+JOIN order_reviews r
+    ON oi.order_id = r.order_id
+GROUP BY s.seller_id
+ORDER BY total_orders DESC;

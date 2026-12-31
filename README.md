@@ -1,12 +1,19 @@
 # Brazilian E-Commerce Sales and Customer Satisfaction Analysis
 
-### Status: In Progress
-
 ## Project Overview
 
 This project analyzes the Brazilian Olist e-commerce dataset using MariaDB, SQL, and Python. The goal is to understand marketplace performance across revenue trends, product categories, delivery performance, customer reviews, payment behavior, sellers, and geography.
 
 The analysis focuses on delivered orders to avoid including canceled or unavailable orders in revenue and performance metrics.
+
+## Tools Used
+
+* SQL
+* MariaDB / MySQL
+* Python
+* Pandas
+* Tableau
+* Git / GitHub
 
 ## How to Run
 
@@ -54,6 +61,12 @@ python3 scripts/load_data.py
 ```
 
 9. Connect to MariaDB and execute the desired SQL files in the `analysis/` directory.
+
+10. To export all query data to seperate csv files into `data/processed/`: 
+
+```bash
+python3 scripts/export_data.py
+```
 
 ## Project Goal
 
@@ -108,6 +121,33 @@ Key relationships used in the analysis:
 * `order_items.product_id = products.product_id`
 * `order_items.seller_id = sellers.seller_id`
 * `products.product_category_name = product_translation.product_category_name`
+
+## Tableau Dashboards
+
+Two interactive dashboards to display the results of SQL analysis and provide insights into marketplace performance, operational efficiency, and customer satisfaction.
+
+[Click here to view the dashboard](https://public.tableau.com/views/ecommerce1_17984507477010/SalesMarketplacePerformance?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link).
+
+### Sales & Marketplace Performance
+
+This dashboard provides an overview of marketplace performance, including monthly revenue trends such as product revenue, order valume, average order value, product category performance, and geographic revenue distribution.
+
+![Sales Dashboard](tableau/screenshots/sales_marketplace.png)
+
+### Operations & Customer Experience
+
+This dashboard provides an overview of operational performance customer satisfaction, highlighting delivery efficiency, differences in review scores between on-time and late deliveries, top-performing sellers by product revenue, and the relationship between seller revenue and their average review scores.
+
+![Operations Dashboard](tableau/screenshots/operations_customer_experience.png)
+
+### Visualization Methodology 
+* **Logarithmic revenue scale:** Product revenue was displayed on a logarithimic scales because it was highly right-skewed. With a linear scale, low-revenue sellers were tightly clumped together making observations and potential relationships difficult to distinguish. 
+
+* **Minimum order threshold:** Sellers with fewer than 10 sales were removed from the scatter plot because a small number of reviews may not correctly reflect a seller's overall performance. This allows for more meaningful comparisons between sellers. 
+
+* **Reference Lines:** Average revenue and review score were included as reference lines to allow for comparison between sellers.
+
+* **Review Attribution:** Reviews are associated with orders rather than individual sellers. Orders with multiple products may be attributed with the same review score for each individual seller. 
 
 ## Analysis
 
@@ -339,20 +379,6 @@ Paraíba recorded the highest average order value at R$266.61, driven by higher 
 
 ---
 
-## Visualizations
-
-Planned visualizations:
-
-* Monthly GMV and order volume trend
-* Top product categories by revenue
-* Average review score by delivery status
-* Average payment value by credit card installment count
-* Payment type share of total payment value
-* Top seller states by revenue
-* Customer orders by state
-
-Visualizations will be created using Tableau after the SQL analysis files are finalized.
-
 ## Key Findings
 
 1. **Revenue growth appeared to be driven more by order volume than by higher average order value.**  
@@ -377,11 +403,3 @@ Future improvements could include:
 * Create a Tableau dashboard for portfolio presentation
 * Add screenshots of final visuals to the README
 
-## Tools Used
-
-* SQL
-* MariaDB / MySQL
-* Python
-* Pandas
-* Tableau
-* Git / GitHub
